@@ -6,7 +6,7 @@ COVER = 'images/cover.jpg'
 def size(k):
     return Image.open(f'images/{k}.jpg').size
 
-ALT = {'st': 'Street and culture photograph, Nepal', 'ka': 'Kuse Aunsi ritual, Nepal',
+ALT = {'re': 'Hotel, resort and real estate photograph, Nepal', 'st': 'Street and culture photograph, Nepal', 'ka': 'Kuse Aunsi ritual, Nepal',
        'pf': 'Portrait and fashion photograph'}
 
 def fig(k, cap=None, extra=''):
@@ -29,6 +29,9 @@ HOME = [['st-10', 'ka-05', 'pf-02'],
         ['ka-01', 'st-03', 'pf-05', 'st-05', 'ka-08']]
 
 STREET = [['st-10', 'st-03'], ['st-01', 'st-02', 'st-09'], ['st-11', 'st-04', 'st-05', 'st-06', 'st-08']]
+
+REALESTATE = [['re-01', 're-02'], ['re-03', 're-04', 're-05'], ['re-06', 're-07', 're-08'],
+              ['re-09', 're-10', 're-11', 're-12'], ['re-13', 're-14', 're-15']]
 
 KA_CAPS = ['Readying the small vessel for Tarpan, the offering to the ancestors.',
            'A holy bath before the rites begin.',
@@ -117,7 +120,7 @@ footer{{padding:34px 0;color:var(--muted);font-size:12.5px;border-top:1px solid 
 #lb .count{{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:var(--muted);font-size:12px;letter-spacing:.15em}}
 @media(max-width:760px){{
   .wrap{{padding:0 16px}}
-  .name{{font-size:13px;letter-spacing:.22em}}nav a{{margin-left:14px;font-size:12px}}nav a .l,nav a.hide-m{{display:none}}
+  .name{{font-size:12px;letter-spacing:.14em}}nav a{{margin-left:12px;font-size:12px}}nav a .l,nav a.hide-m{{display:none}}
   .rows{{gap:6px}}.row{{flex-wrap:wrap;gap:6px}}.row figure{{flex:var(--r) 1 calc(var(--r) * 150px)}}
   .rows.pgrid{{display:grid;grid-template-columns:1fr 1fr;gap:6px}}.rows.pgrid .row{{display:contents}}.rows.pgrid figure{{aspect-ratio:2/3}}.rows.pgrid .row:last-child figure:last-child{{grid-column:span 2;aspect-ratio:4/5}}
   .rows.stack .row{{flex-direction:column}}.rows.stack .row figure{{flex:none}}
@@ -131,7 +134,7 @@ footer{{padding:34px 0;color:var(--muted);font-size:12.5px;border-top:1px solid 
 <body>
 <header><div class="wrap">
   <a class="name" href="#work">Subir Thapa</a>
-  <nav><a href="#documentary">Documentary</a><a href="#portrait">Portrait<span class="l"> &amp; Fashion</span></a><a href="#about" class="hide-m">About</a><a href="#contact">Contact</a></nav>
+  <nav><a href="#documentary">Documentary</a><a href="#portrait">Portrait<span class="l"> &amp; Fashion</span></a><a href="#realestate">Real Estate</a><a href="#about" class="hide-m">About</a><a href="#contact" class="hide-m">Contact</a></nav>
 </div></header>
 
 <main>
@@ -157,6 +160,11 @@ footer{{padding:34px 0;color:var(--muted);font-size:12.5px;border-top:1px solid 
   <section id="portrait"><div class="wrap">
     <div class="head"><h2>Portrait &amp; Fashion</h2><p>Creative lighting, outdoor portraits and catalogue work.</p></div>
     {rows(PORTRAIT, 'rows pgrid')}
+  </div></section>
+
+  <section id="realestate"><div class="wrap">
+    <div class="head"><h2>Real Estate &amp; Hospitality</h2><p>Hotels, resorts, venues and private residences.</p></div>
+    {rows(REALESTATE)}
   </div></section>
 
   <section id="about"><div class="wrap about">
