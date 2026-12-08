@@ -55,7 +55,7 @@ html = f'''<!DOCTYPE html>
 <meta name="description" content="Subir Thapa is a photographer based in Kathmandu, Nepal: documentary, street and cultural work, and portrait and fashion photography.">
 <meta property="og:title" content="Subir Thapa — Photographer, Kathmandu">
 <meta property="og:description" content="Documentary, street, culture, portrait and fashion photography from Kathmandu, Nepal.">
-<meta property="og:image" content="https://st-edp99.github.io/subirthapa/images/share.jpg">
+<meta property="og:image" content="https://subirthapa.github.io/images/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
