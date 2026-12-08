@@ -30,8 +30,8 @@ HOME = [['st-10', 'ka-05', 'pf-02'],
 
 STREET = [['st-10', 'st-03'], ['st-01', 'st-02', 'st-09'], ['st-11', 'st-04', 'st-05', 'st-06', 'st-08']]
 
-REALESTATE = [['re-01', 're-02'], ['re-03', 're-04', 're-05'], ['re-06', 're-07', 're-08'],
-              ['re-09', 're-10', 're-11', 're-12'], ['re-13', 're-14', 're-15']]
+REALESTATE = [['re-01', 're-10'], ['re-02', 're-03', 're-04'], ['re-06', 're-07', 're-08'],
+              ['re-11', 're-12', 're-05'], ['re-14', 're-15']]
 
 KA_CAPS = ['Readying the small vessel for Tarpan, the offering to the ancestors.',
            'A holy bath before the rites begin.',
