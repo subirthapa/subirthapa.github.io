@@ -40,7 +40,8 @@ KA_CAPS = ['Readying the small vessel for Tarpan, the offering to the ancestors.
            'She steps forward to pray.']
 
 ka = '\n'.join('        ' + fig(f'ka-{n:02d}', c, ' class="tall"' if n == 1 else '') for n, c in enumerate(KA_CAPS, 1))
-pf = '\n'.join('        ' + fig(f'pf-{n:02d}') for n in range(1, 17))
+PORTRAIT = [['pf-01', 'pf-19', 'pf-02', 'pf-18'], ['pf-07', 'pf-04', 'pf-17', 'pf-06', 'pf-05'],
+            ['pf-15', 'pf-16', 'pf-03', 'pf-08', 'pf-09'], ['pf-10', 'pf-11', 'pf-12', 'pf-13', 'pf-14']]
 
 html = f'''<!DOCTYPE html>
 <html lang="en">
@@ -118,6 +119,7 @@ footer{{padding:34px 0;color:var(--muted);font-size:12.5px;border-top:1px solid 
   .wrap{{padding:0 16px}}
   .name{{font-size:13px;letter-spacing:.22em}}nav a{{margin-left:14px;font-size:12px}}nav a .l,nav a.hide-m{{display:none}}
   .rows{{gap:6px}}.row{{flex-wrap:wrap;gap:6px}}.row figure{{flex:var(--r) 1 calc(var(--r) * 150px)}}
+  .rows.pgrid{{display:grid;grid-template-columns:1fr 1fr;gap:6px}}.rows.pgrid .row{{display:contents}}.rows.pgrid figure{{aspect-ratio:2/3}}.rows.pgrid .row:last-child figure:last-child{{grid-column:span 2;aspect-ratio:4/5}}
   .rows.stack .row{{flex-direction:column}}.rows.stack .row figure{{flex:none}}
   .series{{grid-template-columns:1fr;gap:10px}}.series figure.tall{{grid-row:auto}}.series figure:last-child{{grid-column:auto}}
   .about{{grid-template-columns:1fr;gap:30px}}
@@ -154,9 +156,7 @@ footer{{padding:34px 0;color:var(--muted);font-size:12.5px;border-top:1px solid 
 
   <section id="portrait"><div class="wrap">
     <div class="head"><h2>Portrait &amp; Fashion</h2><p>Creative lighting, outdoor portraits and catalogue work.</p></div>
-    <div class="grid">
-{pf}
-    </div>
+    {rows(PORTRAIT, 'rows pgrid')}
   </div></section>
 
   <section id="about"><div class="wrap about">
