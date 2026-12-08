@@ -32,6 +32,11 @@ h2{font-weight:400;font-size:13px;letter-spacing:.28em;text-transform:uppercase}
 .grid figure{break-inside:avoid;margin-bottom:14px;cursor:zoom-in;position:relative;overflow:hidden;background:#151515}
 .grid figure img{transition:opacity .4s, transform .6s}
 .grid figure:hover img{transform:scale(1.015)}
+.sub{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin:56px 0 10px}
+.intro{color:var(--muted);max-width:62ch;margin-bottom:26px;font-size:15px}
+.series{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.series figure{cursor:zoom-in}.series figure.tall{grid-row:span 2;display:flex;flex-direction:column}.series figure.tall img{flex:1;min-height:0;object-fit:cover}.series figure:last-child{grid-column:span 2}
+.series figcaption{color:var(--muted);font-size:13px;padding:8px 0 4px}
 .about{display:grid;grid-template-columns:1fr 1.4fr;gap:60px}
 .about .lead{font-size:21px;font-weight:300;line-height:1.5}
 .about ul{list-style:none;margin-top:24px}
@@ -50,6 +55,7 @@ footer{padding:34px 0;color:var(--muted);font-size:12.5px;border-top:1px solid v
 #lb .x{top:6px;right:10px}#lb .p{left:6px;top:50%;transform:translateY(-50%)}#lb .n{right:6px;top:50%;transform:translateY(-50%)}
 #lb .count{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:var(--muted);font-size:12px;letter-spacing:.15em}
 @media(max-width:760px){
+  .series{grid-template-columns:1fr;gap:10px}.series figure.tall{grid-row:auto}.series figure:last-child{grid-column:auto}
   nav a{margin-left:16px;font-size:12px}nav a.hide-m{display:none}
   .hero{padding:70px 0 46px}.about{grid-template-columns:1fr;gap:30px}
   .grid{columns:2 150px;column-gap:8px}.grid figure{margin-bottom:8px}
@@ -60,7 +66,7 @@ footer{padding:34px 0;color:var(--muted);font-size:12.5px;border-top:1px solid v
 <body>
 <header><div class="wrap">
   <a class="name" href="#top">Subir Thapa</a>
-  <nav><a href="#portrait">Portrait &amp; Fashion</a><a href="#about" class="hide-m">About</a><a href="#contact">Contact</a></nav>
+  <nav><a href="#documentary">Documentary</a><a href="#portrait">Portrait &amp; Fashion</a><a href="#about" class="hide-m">About</a><a href="#contact">Contact</a></nav>
 </div></header>
 
 <main id="top">
@@ -68,6 +74,32 @@ footer{padding:34px 0;color:var(--muted);font-size:12.5px;border-top:1px solid v
     <h1>Photographer based in Kathmandu, Nepal.</h1>
     <p>Documentary, street and cultural work alongside portrait, fashion and commercial photography. Fifteen years behind the camera, ten running my own practice.</p>
   </div>
+
+  <section id="documentary"><div class="wrap">
+    <div class="head"><h2>Documentary · Street · Culture</h2><p>Everyday life, ritual and the city, mostly in and around Kathmandu.</p></div>
+    <div class="grid" data-set="street">
+      <figure><img src="images/st-01.jpg" alt="Street and culture photograph, Nepal, by Subir Thapa" loading="lazy"></figure>
+      <figure><img src="images/st-02.jpg" alt="Street and culture photograph, Nepal, by Subir Thapa" loading="lazy"></figure>
+      <figure><img src="images/st-03.jpg" alt="Street and culture photograph, Nepal, by Subir Thapa" loading="lazy"></figure>
+      <figure><img src="images/st-04.jpg" alt="Street and culture photograph, Nepal, by Subir Thapa" loading="lazy"></figure>
+      <figure><img src="images/st-05.jpg" alt="Street and culture photograph, Nepal, by Subir Thapa" loading="lazy"></figure>
+      <figure><img src="images/st-06.jpg" alt="Street and culture photograph, Nepal, by Subir Thapa" loading="lazy"></figure>
+      <figure><img src="images/st-07.jpg" alt="Street and culture photograph, Nepal, by Subir Thapa" loading="lazy"></figure>
+      <figure><img src="images/st-08.jpg" alt="Street and culture photograph, Nepal, by Subir Thapa" loading="lazy"></figure>
+    </div>
+    <p class="sub">Series · Kuse Aunsi</p>
+    <p class="intro">Kuse Aunsi is the day sons honour their late fathers. One day of the ritual at the riverbank: bathing, thread, offerings and the crowd that gathers around them.</p>
+    <div class="series">
+      <figure class="tall"><img src="images/ka-01.jpg" alt="Kuse Aunsi ritual, Nepal: Readying the small vessel for Tarpan, the offering to the ancestors." loading="lazy"><figcaption>Readying the small vessel for Tarpan, the offering to the ancestors.</figcaption></figure>
+      <figure><img src="images/ka-02.jpg" alt="Kuse Aunsi ritual, Nepal: A holy bath before the rites begin." loading="lazy"><figcaption>A holy bath before the rites begin.</figcaption></figure>
+      <figure><img src="images/ka-03.jpg" alt="Kuse Aunsi ritual, Nepal: Winding the sacred thread by hand, mantras murmured mid-ritual." loading="lazy"><figcaption>Winding the sacred thread by hand, mantras murmured mid-ritual.</figcaption></figure>
+      <figure><img src="images/ka-04.jpg" alt="Kuse Aunsi ritual, Nepal: An overhead view of the ritual’s scattered elements." loading="lazy"><figcaption>An overhead view of the ritual’s scattered elements.</figcaption></figure>
+      <figure><img src="images/ka-05.jpg" alt="Kuse Aunsi ritual, Nepal: Remembering father, and the souls who came before." loading="lazy"><figcaption>Remembering father, and the souls who came before.</figcaption></figure>
+      <figure><img src="images/ka-06.jpg" alt="Kuse Aunsi ritual, Nepal: The gathered crowd, the temple rising behind." loading="lazy"><figcaption>The gathered crowd, the temple rising behind.</figcaption></figure>
+      <figure><img src="images/ka-07.jpg" alt="Kuse Aunsi ritual, Nepal: Waiting quietly while the ritual continues around him." loading="lazy"><figcaption>Waiting quietly while the ritual continues around him.</figcaption></figure>
+      <figure><img src="images/ka-08.jpg" alt="Kuse Aunsi ritual, Nepal: She steps forward to pray." loading="lazy"><figcaption>She steps forward to pray.</figcaption></figure>
+    </div>
+  </div></section>
 
   <section id="portrait"><div class="wrap">
     <div class="head"><h2>Portrait &amp; Fashion</h2><p>Creative lighting, outdoor portraits and catalogue work.</p></div>
@@ -132,8 +164,8 @@ footer{padding:34px 0;color:var(--muted);font-size:12.5px;border-top:1px solid v
 (function(){
   var lb=document.getElementById('lb'),im=lb.querySelector('img'),ct=lb.querySelector('.count'),list=[],i=0;
   function show(){im.src=list[i].src;ct.textContent=(i+1)+' / '+list.length}
-  document.querySelectorAll('.grid figure').forEach(function(f){
-    f.addEventListener('click',function(){list=[].slice.call(f.parentNode.querySelectorAll('img'));i=list.indexOf(f.querySelector('img'));show();lb.classList.add('on');document.body.style.overflow='hidden'})
+  document.querySelectorAll('.grid figure,.series figure').forEach(function(f){
+    f.addEventListener('click',function(){list=[].slice.call(f.parentNode.querySelectorAll('figure img'));i=list.indexOf(f.querySelector('img'));show();lb.classList.add('on');document.body.style.overflow='hidden'})
   });
   function close(){lb.classList.remove('on');document.body.style.overflow=''}
   function step(d){i=(i+d+list.length)%list.length;show()}
