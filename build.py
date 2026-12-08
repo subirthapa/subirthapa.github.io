@@ -28,7 +28,7 @@ HOME = [['st-10', 'ka-05', 'pf-02'],
         ['st-09', 'ka-06', 'pf-01', 'st-01'],
         ['ka-01', 'st-03', 'pf-05', 'st-05', 'ka-08']]
 
-STREET = [['st-10', 'st-09', 'st-01'], ['st-02', 'st-11', 'st-03'], ['st-04', 'st-05', 'st-06', 'st-08']]
+STREET = [['st-10', 'st-03'], ['st-01', 'st-02', 'st-09'], ['st-11', 'st-04', 'st-05', 'st-06', 'st-08']]
 
 KA_CAPS = ['Readying the small vessel for Tarpan, the offering to the ancestors.',
            'A holy bath before the rites begin.',
@@ -58,6 +58,8 @@ html = f'''<!DOCTYPE html>
 <style>
 :root{{--bg:#0d0d0d;--text:#ece8e1;--muted:#8d877d;--line:#262421;--accent:#c9a56a}}
 *{{box-sizing:border-box;margin:0;padding:0}}
+html{{scroll-behavior:smooth}}
+section{{scroll-margin-top:64px}}
 body{{background:var(--bg);color:var(--text);font:16px/1.65 "Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}}
 a{{color:inherit}}
 img{{display:block;width:100%;height:auto;-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}}
@@ -67,7 +69,6 @@ header .wrap{{display:flex;justify-content:space-between;align-items:center;heig
 .name{{font-size:15px;letter-spacing:.32em;text-transform:uppercase;text-decoration:none}}
 nav a{{font-size:13px;letter-spacing:.08em;color:var(--muted);text-decoration:none;margin-left:26px;padding-bottom:4px}}
 nav a:hover,nav a.on{{color:var(--text)}}nav a.on{{border-bottom:1px solid var(--accent)}}
-.view[hidden]{{display:none}}
 /* cover */
 .cover{{position:relative;height:calc(100svh - 64px);min-height:460px;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}}
 .cover img{{position:absolute;inset:0;height:100%;object-fit:cover}}
@@ -77,7 +78,6 @@ nav a:hover,nav a.on{{color:var(--text)}}nav a.on{{border-bottom:1px solid var(-
 .cover p{{margin-top:18px;font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:#ddd6cb}}
 .cover .down{{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:1;color:#ddd6cb;font-size:12px;letter-spacing:.25em;text-decoration:none}}
 section{{padding:70px 0;border-top:1px solid var(--line)}}
-.view>section:first-child{{border-top:0}}
 .head{{display:flex;justify-content:space-between;align-items:baseline;gap:20px;margin-bottom:30px;flex-wrap:wrap}}
 h2{{font-weight:400;font-size:13px;letter-spacing:.28em;text-transform:uppercase}}
 .head p{{color:var(--muted);font-size:14px;max-width:56ch}}
@@ -128,69 +128,62 @@ footer{{padding:34px 0;color:var(--muted);font-size:12.5px;border-top:1px solid 
 </head>
 <body>
 <header><div class="wrap">
-  <a class="name" href="#home">Subir Thapa</a>
+  <a class="name" href="#work">Subir Thapa</a>
   <nav><a href="#documentary">Documentary</a><a href="#portrait">Portrait<span class="l"> &amp; Fashion</span></a><a href="#about" class="hide-m">About</a><a href="#contact">Contact</a></nav>
 </div></header>
 
 <main>
-  <div class="view" id="v-home">
-    <div class="cover">
-      <img src="{COVER}" alt="Cover photograph by Subir Thapa">
-      <div class="t"><h1>Photographer based in<br>Kathmandu, Nepal.</h1><p>Documentary · Culture · Portrait</p></div>
-      <a class="down" href="#work">SELECTED WORK ↓</a>
-    </div>
-    <section id="work"><div class="wrap">
-      <div class="head"><h2>Selected work</h2><p>Street, ritual and portrait work from fifteen years behind the camera.</p></div>
-      {rows(HOME)}
-    </div></section>
-    <section id="about"><div class="wrap about">
-      <div>
-        <h2>About</h2>
-        <p class="lead">I picked up a camera in 2011 and taught myself. Since 2016 I have run my own practice in Kathmandu, photographing people, ceremonies and the city.</p>
-      </div>
-      <ul>
-        <li><b>2025</b> Contributor, <em>A Day on the Streets of Kathmandu</em> (DOTSO), led by Kevin Unger</li>
-        <li><b>2020</b> First Prize, Culture and Tourism category, IME–Global IME Bank Nepal Photo Contest, Photo Journalist Club Nepal</li>
-        <li><b>2020</b> Group exhibition, Nepal Art Council, Kathmandu, touring Pokhara, Bhairahawa, Nepalgunj, Dhangadhi and Biratnagar</li>
-        <li><b>2018</b> Featured in National Geographic online, “25 Captivating Pictures of Street Scenes Around the World”</li>
-        <li><b>2017</b> Bisket Jatra photo exhibition, Madhyapur Thimi</li>
-        <li><b>2016</b> Panauti photo exhibition, School of Creative Communications, Kupondole</li>
-        <li><b>2016–</b> Founder, Subha Sait Multimedia, Kathmandu</li>
-      </ul>
-    </div></section>
-    <section id="contact" class="contact"><div class="wrap">
-      <h2 style="margin-bottom:26px">Contact</h2>
-      <a class="big" href="https://www.instagram.com/subir_thapa/" target="_blank" rel="noopener">@subir_thapa</a>
-      <div class="links">
-        <a href="https://www.instagram.com/subir_thapa/" target="_blank" rel="noopener">Instagram — personal</a>
-        <a href="https://www.instagram.com/portrait.st/" target="_blank" rel="noopener">Instagram — portraits</a>
-        <span>Kathmandu, Nepal · available for assignments in Nepal and abroad</span>
-      </div>
-    </div></section>
+  <div class="cover">
+    <img src="{COVER}" alt="Cover photograph by Subir Thapa">
+    <div class="t"><h1>Photographer based in<br>Kathmandu, Nepal.</h1><p>Documentary · Culture · Portrait</p></div>
+    <a class="down" href="#work">SELECTED WORK ↓</a>
   </div>
 
-  <div class="view" id="v-documentary" hidden>
-    <section><div class="wrap">
-      <div class="head"><h2>Documentary · Kuse Aunsi</h2><p>One day of the ritual, in sequence.</p></div>
-      <p class="intro">Kuse Aunsi is the day sons honour their late fathers. At the riverbank: bathing, thread, offerings and the crowd that gathers around them.</p>
-      <div class="series">
+  <section id="work"><div class="wrap">
+    <div class="head"><h2>Street &amp; Culture</h2><p>Single images, mostly in and around Kathmandu.</p></div>
+    {rows(STREET, 'rows stack')}
+  </div></section>
+
+  <section id="documentary"><div class="wrap">
+    <div class="head"><h2>Documentary · Kuse Aunsi</h2><p>One day of the ritual, in sequence.</p></div>
+    <p class="intro">Kuse Aunsi is the day sons honour their late fathers. At the riverbank: bathing, thread, offerings and the crowd that gathers around them.</p>
+    <div class="series">
 {ka}
-      </div>
-    </div></section>
-    <section><div class="wrap">
-      <div class="head"><h2>Street &amp; Culture</h2><p>Single images, mostly in and around Kathmandu.</p></div>
-      {rows(STREET, 'rows stack')}
-    </div></section>
-  </div>
+    </div>
+  </div></section>
 
-  <div class="view" id="v-portrait" hidden>
-    <section><div class="wrap">
-      <div class="head"><h2>Portrait &amp; Fashion</h2><p>Creative lighting, outdoor portraits and catalogue work.</p></div>
-      <div class="grid">
+  <section id="portrait"><div class="wrap">
+    <div class="head"><h2>Portrait &amp; Fashion</h2><p>Creative lighting, outdoor portraits and catalogue work.</p></div>
+    <div class="grid">
 {pf}
-      </div>
-    </div></section>
-  </div>
+    </div>
+  </div></section>
+
+  <section id="about"><div class="wrap about">
+    <div>
+      <h2>About</h2>
+      <p class="lead">I picked up a camera in 2011 and taught myself. Since 2016 I have run my own practice in Kathmandu, photographing people, ceremonies and the city.</p>
+    </div>
+    <ul>
+      <li><b>2025</b> Contributor, <em>A Day on the Streets of Kathmandu</em> (DOTSO), led by Kevin Unger</li>
+      <li><b>2020</b> First Prize, Culture and Tourism category, IME–Global IME Bank Nepal Photo Contest, Photo Journalist Club Nepal</li>
+      <li><b>2020</b> Group exhibition, Nepal Art Council, Kathmandu, touring Pokhara, Bhairahawa, Nepalgunj, Dhangadhi and Biratnagar</li>
+      <li><b>2018</b> Featured in National Geographic online, “25 Captivating Pictures of Street Scenes Around the World”</li>
+      <li><b>2017</b> Bisket Jatra photo exhibition, Madhyapur Thimi</li>
+      <li><b>2016</b> Panauti photo exhibition, School of Creative Communications, Kupondole</li>
+      <li><b>2016–</b> Founder, Subha Sait Multimedia, Kathmandu</li>
+    </ul>
+  </div></section>
+
+  <section id="contact" class="contact"><div class="wrap">
+    <h2 style="margin-bottom:26px">Contact</h2>
+    <a class="big" href="https://www.instagram.com/subir_thapa/" target="_blank" rel="noopener">@subir_thapa</a>
+    <div class="links">
+      <a href="https://www.instagram.com/subir_thapa/" target="_blank" rel="noopener">Instagram — personal</a>
+      <a href="https://www.instagram.com/portrait.st/" target="_blank" rel="noopener">Instagram — portraits</a>
+      <span>Kathmandu, Nepal · available for assignments in Nepal and abroad</span>
+    </div>
+  </div></section>
 </main>
 
 <footer><div class="wrap">© Subir Thapa. All photographs are copyrighted and may not be used without permission.</div></footer>
@@ -203,14 +196,9 @@ footer{{padding:34px 0;color:var(--muted);font-size:12.5px;border-top:1px solid 
 
 <script>
 (function(){{
-  var views={{home:'v-home',documentary:'v-documentary',portrait:'v-portrait'}},inHome={{work:1,about:1,contact:1}};
-  function route(){{
-    var h=location.hash.slice(1)||'home',v=views[h]?h:'home';
-    Object.keys(views).forEach(function(k){{document.getElementById(views[k]).hidden=(k!==v)}});
-    document.querySelectorAll('nav a').forEach(function(a){{a.classList.toggle('on',a.getAttribute('href')==='#'+h)}});
-    if(inHome[h]){{var t=document.getElementById(h);if(t)t.scrollIntoView()}}else window.scrollTo(0,0);
-  }}
-  window.addEventListener('hashchange',route);route();
+  var links=[].slice.call(document.querySelectorAll('nav a'));
+  function spy(){{var cur='';links.forEach(function(a){{var t=document.querySelector(a.getAttribute('href'));if(t&&t.getBoundingClientRect().top<120)cur=a.getAttribute('href')}});links.forEach(function(a){{a.classList.toggle('on',a.getAttribute('href')===cur)}})}}
+  window.addEventListener('scroll',spy,{{passive:true}});spy();
   var lb=document.getElementById('lb'),im=lb.querySelector('img'),ct=lb.querySelector('.count'),list=[],i=0;
   function show(){{im.src=list[i].src;ct.textContent=(i+1)+' / '+list.length}}
   document.querySelectorAll('.row figure,.series figure,.grid figure').forEach(function(f){{
