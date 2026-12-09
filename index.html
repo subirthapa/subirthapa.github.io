@@ -84,6 +84,8 @@ h2{font-weight:400;font-size:13px;letter-spacing:.28em;text-transform:uppercase}
 .burger{display:none;flex-direction:column;justify-content:center;gap:7px;width:40px;height:40px;background:none;border:0;cursor:pointer;padding:8px;margin-right:-8px}
 .burger span{display:block;height:1px;background:var(--text);transition:transform .25s}
 .burger.open span:first-child{transform:translateY(4px) rotate(45deg)}.burger.open span:last-child{transform:translateY(-4px) rotate(-45deg)}
+.bio p{color:var(--muted);margin-top:16px;max-width:52ch}
+.rhead{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
 footer{padding:34px 0;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line)}
 #lb{position:fixed;inset:0;background:rgba(5,5,5,.96);display:none;align-items:center;justify-content:center;z-index:50}
 #lb.on{display:flex}
@@ -172,9 +174,14 @@ footer{padding:34px 0;color:var(--muted);font-size:12.5px;border-top:1px solid v
   <section id="about"><div class="wrap about">
     <div>
       <h2>About</h2>
-      <p class="lead">I picked up a camera in 2011 and taught myself. Since 2016 I have run my own practice in Kathmandu, photographing people, ceremonies and the city.</p>
+      <p class="lead">I picked up a camera in 2011 and taught myself, with no one around me in the field to show the way.</p>
+      <div class="bio">
+        <p>Kathmandu is where I live and where most of my work is made: its streets, rituals and the people who keep them alive. I started with single frames, waiting for light and a moment to line up, and over time began working in series, following one ritual or one place until it tells a fuller story.</p>
+        <p>Since 2016 I have also run my own studio, photographing weddings, portraits and commercial work, which taught me to work with people and light under pressure.</p>
+        <p>Lately I have been looking at what sits quietly beside the thing a place is known for: the small, overlooked moments around the famous ones.</p>
+      </div>
     </div>
-    <ul>
+    <div><p class="rhead">Selected recognition</p><ul>
       <li><b>2025</b> Contributor, <em>A Day on the Streets of Kathmandu</em> (DOTSO), led by Kevin Unger</li>
       <li><b>2020</b> First Prize, Culture and Tourism category, IME–Global IME Bank Nepal Photo Contest, Photo Journalist Club Nepal</li>
       <li><b>2020</b> Group exhibition, Nepal Art Council, Kathmandu, touring Pokhara, Bhairahawa, Nepalgunj, Dhangadhi and Biratnagar</li>
@@ -182,7 +189,7 @@ footer{padding:34px 0;color:var(--muted);font-size:12.5px;border-top:1px solid v
       <li><b>2017</b> Bisket Jatra photo exhibition, Madhyapur Thimi</li>
       <li><b>2016</b> Panauti photo exhibition, School of Creative Communications, Kupondole</li>
       <li><b>2016–</b> Founder, Subha Sait Multimedia, Kathmandu</li>
-    </ul>
+    </ul></div>
   </div></section>
 
   <section id="contact" class="contact"><div class="wrap cgrid">
