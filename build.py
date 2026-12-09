@@ -2,6 +2,7 @@
 from PIL import Image
 
 COVER = 'images/cover.jpg'
+WEB3FORMS_KEY = '482b752d-27d0-4407-832c-67ac30fac5c7'
 
 def size(k):
     return Image.open(f'images/{k}.jpg').size
@@ -117,6 +118,18 @@ h2{{font-weight:400;font-size:13px;letter-spacing:.28em;text-transform:uppercase
 .contact a.big{{font-size:clamp(22px,3vw,32px);font-weight:300;text-decoration:none;border-bottom:1px solid var(--accent)}}
 .contact .links{{margin-top:26px;display:flex;gap:26px;flex-wrap:wrap;color:var(--muted);font-size:14px}}
 .contact .links a{{text-decoration:none}}.contact .links a:hover{{color:var(--text)}}
+.cgrid{{display:grid;grid-template-columns:1fr 1.15fr;gap:60px;align-items:start}}
+.lead2{{color:var(--muted);max-width:42ch;margin-bottom:6px}}
+.inq{{display:grid;gap:16px}}
+.inq label{{display:grid;gap:7px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}}
+.inq input,.inq select,.inq textarea{{font:15px/1.5 inherit;font-family:inherit;letter-spacing:0;text-transform:none;color:var(--text);background:#141414;border:1px solid var(--line);padding:12px 14px;border-radius:0;outline:none;-webkit-appearance:none;appearance:none}}
+.inq select{{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 18px) 52%,calc(100% - 13px) 52%;background-size:5px 5px;background-repeat:no-repeat}}
+.inq input:focus,.inq select:focus,.inq textarea:focus{{border-color:var(--accent)}}
+.inq textarea{{resize:vertical}}
+.inq button{{justify-self:start;background:var(--accent);color:#111;border:0;padding:13px 26px;font:500 13px/1 inherit;font-family:inherit;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}}
+.inq button:disabled{{opacity:.5;cursor:default}}
+.hp{{display:none}}
+.fmsg{{font-size:14px;color:var(--muted);min-height:1.4em}}
 footer{{padding:34px 0;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line)}}
 #lb{{position:fixed;inset:0;background:rgba(5,5,5,.96);display:none;align-items:center;justify-content:center;z-index:50}}
 #lb.on{{display:flex}}
@@ -132,7 +145,7 @@ footer{{padding:34px 0;color:var(--muted);font-size:12.5px;border-top:1px solid 
   .rows.pgrid{{display:grid;grid-template-columns:1fr 1fr;gap:6px}}.rows.pgrid .row{{display:contents}}.rows.pgrid figure{{aspect-ratio:2/3}}.rows.pgrid .row:last-child figure:last-child{{grid-column:span 2;aspect-ratio:4/5}}
   .rows.stack .row{{flex-direction:column}}.rows.stack .row figure{{flex:none}}
   .series{{grid-template-columns:1fr;gap:10px}}.series figure.tall{{grid-row:auto}}.series figure:last-child{{grid-column:auto}}
-  .about{{grid-template-columns:1fr;gap:30px}}
+  .about,.cgrid{{grid-template-columns:1fr;gap:30px}}
   .grid{{columns:2 150px;column-gap:8px}}.grid figure{{margin-bottom:8px}}
   section{{padding:50px 0}}#lb .p,#lb .n{{display:none}}
 }}
@@ -190,14 +203,37 @@ footer{{padding:34px 0;color:var(--muted);font-size:12.5px;border-top:1px solid 
     </ul>
   </div></section>
 
-  <section id="contact" class="contact"><div class="wrap">
-    <h2 style="margin-bottom:26px">Contact</h2>
-    <a class="big" href="https://www.instagram.com/subir_thapa/" target="_blank" rel="noopener">@subir_thapa</a>
-    <div class="links">
-      <a href="https://www.instagram.com/subir_thapa/" target="_blank" rel="noopener">Instagram — personal</a>
-      <a href="https://www.instagram.com/portrait.st/" target="_blank" rel="noopener">Instagram — portraits</a>
-      <span>Kathmandu, Nepal · available for assignments in Nepal and abroad</span>
+  <section id="contact" class="contact"><div class="wrap cgrid">
+    <div>
+      <h2 style="margin-bottom:22px">Contact</h2>
+      <p class="lead2">For assignments, commissions, collaborations or editing work, send a message and I'll reply within a day or two.</p>
+      <div class="links">
+        <a href="https://www.instagram.com/subir_thapa/" target="_blank" rel="noopener">Instagram — @subir_thapa</a>
+        <a href="https://www.instagram.com/portrait.st/" target="_blank" rel="noopener">Instagram — @portrait.st</a>
+        <span>Kathmandu, Nepal · available in Nepal and abroad</span>
+      </div>
     </div>
+    <form id="inq" class="inq" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="{WEB3FORMS_KEY}">
+      <input type="hidden" name="subject" value="New inquiry from subirthapa.github.io">
+      <input type="hidden" name="from_name" value="Subir Thapa website">
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
+      <label>Name<input type="text" name="name" required autocomplete="name"></label>
+      <label>Email<input type="email" name="email" required autocomplete="email"></label>
+      <label>Inquiry type
+        <select name="inquiry_type" required>
+          <option value="" disabled selected>Choose one</option>
+          <option>Documentary / assignment</option>
+          <option>Portrait &amp; fashion</option>
+          <option>Real estate &amp; hospitality</option>
+          <option>Photo editing &amp; retouching</option>
+          <option>Collaboration / other</option>
+        </select>
+      </label>
+      <label>Message<textarea name="message" rows="5" required></textarea></label>
+      <button type="submit">Send inquiry</button>
+      <p class="fmsg" role="status" aria-live="polite"></p>
+    </form>
   </div></section>
 </main>
 
@@ -214,6 +250,16 @@ footer{{padding:34px 0;color:var(--muted);font-size:12.5px;border-top:1px solid 
   var links=[].slice.call(document.querySelectorAll('nav a'));
   function spy(){{var cur='';links.forEach(function(a){{var t=document.querySelector(a.getAttribute('href'));if(t&&t.getBoundingClientRect().top<120)cur=a.getAttribute('href')}});links.forEach(function(a){{a.classList.toggle('on',a.getAttribute('href')===cur)}})}}
   window.addEventListener('scroll',spy,{{passive:true}});spy();
+  var f=document.getElementById('inq');
+  if(f){{f.addEventListener('submit',function(e){{
+    e.preventDefault();var b=f.querySelector('button'),m=f.querySelector('.fmsg');
+    b.disabled=true;m.textContent='Sending…';
+    fetch(f.action,{{method:'POST',headers:{{'Accept':'application/json'}},body:new FormData(f)}})
+      .then(function(r){{return r.json()}})
+      .then(function(d){{if(d.success){{f.reset();m.textContent='Thank you, your message has been sent. I will reply soon.'}}else{{m.textContent='Sorry, that did not go through. Please try again or message me on Instagram.'}}}})
+      .catch(function(){{m.textContent='Sorry, that did not go through. Please try again or message me on Instagram.'}})
+      .finally(function(){{b.disabled=false}});
+  }})}}
   var lb=document.getElementById('lb'),im=lb.querySelector('img'),ct=lb.querySelector('.count'),list=[],i=0;
   function show(){{im.src=list[i].src;ct.textContent=(i+1)+' / '+list.length}}
   document.querySelectorAll('.row figure,.series figure,.grid figure').forEach(function(f){{
