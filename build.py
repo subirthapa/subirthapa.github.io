@@ -68,18 +68,18 @@ html = f'''<!DOCTYPE html>
 <meta name="twitter:image" content="https://subirthapa.github.io/images/share.jpg">
 <link rel="canonical" href="https://subirthapa.github.io/">
 <style>
-:root{{--bg:#0d0d0d;--text:#ece8e1;--muted:#aaa499;--line:#262421;--accent:#c9a56a}}
+:root{{--bg:#000;--text:#ece8e1;--muted:#aaa499;--line:#262421;--accent:#c9a56a}}
 *{{box-sizing:border-box;margin:0;padding:0}}
 html{{scroll-behavior:smooth}}
 section{{scroll-margin-top:64px}}
 body{{background:var(--bg);color:var(--text);font:16px/1.65 "Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}}
 a{{color:inherit}}
 img{{display:block;width:100%;height:auto;-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}}
-.wrap{{max-width:1240px;margin:0 auto;padding:0 28px}}
-header{{position:sticky;top:0;z-index:10;background:rgba(13,13,13,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}}
+.wrap{{max-width:1840px;margin:0 auto;padding:0 clamp(20px,4vw,64px)}}
+header{{position:sticky;top:0;z-index:10;background:rgba(0,0,0,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}}
 header .wrap{{display:flex;justify-content:space-between;align-items:center;height:64px}}
-.name{{font-size:15px;letter-spacing:.32em;text-transform:uppercase;text-decoration:none}}
-nav a{{font-size:13px;letter-spacing:.08em;color:var(--muted);text-decoration:none;margin-left:26px;padding-bottom:4px}}
+.name{{font-size:15px;letter-spacing:.55em;text-transform:uppercase;text-decoration:none}}
+nav a{{font-size:13px;letter-spacing:.1em;color:#d6d1c8;text-decoration:none;margin-left:44px;padding-bottom:4px}}
 nav a:hover,nav a.on{{color:var(--text)}}nav a.on{{border-bottom:1px solid var(--accent)}}
 /* cover */
 .cover{{position:relative;height:calc(100svh - 64px);min-height:460px;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}}
@@ -91,7 +91,7 @@ nav a:hover,nav a.on{{color:var(--text)}}nav a.on{{border-bottom:1px solid var(-
 .cover .down{{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:1;color:#ddd6cb;font-size:12px;letter-spacing:.25em;text-decoration:none}}
 section{{padding:70px 0;border-top:1px solid var(--line)}}
 .head{{display:flex;justify-content:space-between;align-items:baseline;gap:20px;margin-bottom:30px;flex-wrap:wrap}}
-h2{{font-weight:400;font-size:13px;letter-spacing:.28em;text-transform:uppercase}}
+h2{{font-weight:600;font-size:14px;letter-spacing:.28em;text-transform:uppercase;color:#f4f1ec}}
 .head p{{color:var(--muted);font-size:14px;max-width:56ch}}
 .intro{{color:var(--muted);max-width:62ch;margin-bottom:30px;font-size:15px}}
 /* justified rows */
@@ -135,6 +135,7 @@ h2{{font-weight:400;font-size:13px;letter-spacing:.28em;text-transform:uppercase
 .burger.open span:first-child{{transform:translateY(4px) rotate(45deg)}}.burger.open span:last-child{{transform:translateY(-4px) rotate(-45deg)}}
 .bio p{{color:var(--muted);margin-top:16px;max-width:52ch}}
 .rhead{{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}}
+.about li a{{color:inherit;text-decoration:none;border-bottom:1px solid rgba(201,165,106,.45)}}.about li a:hover{{color:var(--text);border-color:var(--accent)}}
 footer{{padding:34px 0;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line)}}
 #lb{{position:fixed;inset:0;background:rgba(5,5,5,.96);display:none;align-items:center;justify-content:center;z-index:50}}
 #lb.on{{display:flex}}
@@ -147,7 +148,8 @@ footer{{padding:34px 0;color:var(--muted);font-size:12.5px;border-top:1px solid 
   .wrap{{padding:0 16px}}
   .name{{font-size:13px;letter-spacing:.24em}}
   .burger{{display:flex}}
-  nav{{position:fixed;top:64px;left:0;right:0;height:calc(100vh - 64px);background:#0d0d0d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;opacity:0;visibility:hidden;transition:opacity .25s}}
+  .cover img{{object-position:47% 50%}}
+  nav{{position:fixed;top:64px;left:0;right:0;height:calc(100vh - 64px);background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;opacity:0;visibility:hidden;transition:opacity .25s}}
   nav.open{{opacity:1;visibility:visible}}
   nav a{{margin:0;font-size:17px;letter-spacing:.18em;text-transform:uppercase;color:var(--text)}}
   nav a.on{{color:var(--accent);border:0}}
@@ -165,7 +167,7 @@ footer{{padding:34px 0;color:var(--muted);font-size:12.5px;border-top:1px solid 
 <header><div class="wrap">
   <a class="name" href="#work">Subir Thapa</a>
   <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
-  <nav><a href="#work">Street &amp; Culture</a><a href="#documentary">Documentary</a><a href="#portrait">Portrait &amp; Fashion</a><a href="#realestate">Real Estate</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <nav><a href="#documentary">Documentary</a><a href="#portrait">Portrait &amp; Fashion</a><a href="#realestate">Real Estate</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
 </div></header>
 
 <main>
@@ -176,7 +178,7 @@ footer{{padding:34px 0;color:var(--muted);font-size:12.5px;border-top:1px solid 
   </div>
 
   <section id="work"><div class="wrap">
-    <div class="head"><h2>Street &amp; Culture</h2><p>Single images, mostly in and around Kathmandu.</p></div>
+    <div class="head"><h2>Selected work</h2><p>Single images, mostly in and around Kathmandu.</p></div>
     {rows(STREET, 'rows stack')}
   </div></section>
 
@@ -210,9 +212,9 @@ footer{{padding:34px 0;color:var(--muted);font-size:12.5px;border-top:1px solid 
     </div>
     <div><p class="rhead">Selected recognition</p><ul>
       <li><b>2025</b> Contributor, <em>A Day on the Streets of Kathmandu</em> (DOTSO), led by Kevin Unger</li>
-      <li><b>2020</b> First Prize, Culture and Tourism category, IME–Global IME Bank Nepal Photo Contest, Photo Journalist Club Nepal</li>
+      <li><b>2020</b> <a href="https://myrepublica.nagariknetwork.com/news/chitrakar-bags-ime-global-ime-bank-photo-of-the-year-award" target="_blank" rel="noopener">First Prize, City Express Culture and Tourism category, IME–Global IME Bank Nepal Photo Contest 2076, Photo Journalist Club Nepal ↗</a></li>
       <li><b>2020</b> Group exhibition, Nepal Art Council, Kathmandu, touring Pokhara, Bhairahawa, Nepalgunj, Dhangadhi and Biratnagar</li>
-      <li><b>2018</b> Featured in National Geographic online, “25 Captivating Pictures of Street Scenes Around the World”</li>
+      <li><b>2018</b> <a href="https://www.nationalgeographic.com/travel/article/street-scenes-around-the-world-your-shot" target="_blank" rel="noopener">Featured in National Geographic online, “25 Captivating Pictures of Street Scenes Around the World” ↗</a></li>
       <li><b>2017</b> Bisket Jatra photo exhibition, Madhyapur Thimi</li>
       <li><b>2016</b> Panauti photo exhibition, School of Creative Communications, Kupondole</li>
       <li><b>2016–</b> Founder, Subha Sait Multimedia, Kathmandu</li>
