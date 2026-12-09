@@ -19,7 +19,7 @@
 <meta name="twitter:image" content="https://subirthapa.github.io/images/share.jpg">
 <link rel="canonical" href="https://subirthapa.github.io/">
 <style>
-:root{--bg:#0d0d0d;--text:#ece8e1;--muted:#8d877d;--line:#262421;--accent:#c9a56a}
+:root{--bg:#0d0d0d;--text:#ece8e1;--muted:#aaa499;--line:#262421;--accent:#c9a56a}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 section{scroll-margin-top:64px}
@@ -81,6 +81,9 @@ h2{font-weight:400;font-size:13px;letter-spacing:.28em;text-transform:uppercase}
 .inq button:disabled{opacity:.5;cursor:default}
 .hp{display:none}
 .fmsg{font-size:14px;color:var(--muted);min-height:1.4em}
+.burger{display:none;flex-direction:column;justify-content:center;gap:7px;width:40px;height:40px;background:none;border:0;cursor:pointer;padding:8px;margin-right:-8px}
+.burger span{display:block;height:1px;background:var(--text);transition:transform .25s}
+.burger.open span:first-child{transform:translateY(4px) rotate(45deg)}.burger.open span:last-child{transform:translateY(-4px) rotate(-45deg)}
 footer{padding:34px 0;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line)}
 #lb{position:fixed;inset:0;background:rgba(5,5,5,.96);display:none;align-items:center;justify-content:center;z-index:50}
 #lb.on{display:flex}
@@ -91,7 +94,12 @@ footer{padding:34px 0;color:var(--muted);font-size:12.5px;border-top:1px solid v
 #lb .count{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:var(--muted);font-size:12px;letter-spacing:.15em}
 @media(max-width:760px){
   .wrap{padding:0 16px}
-  .name{font-size:12px;letter-spacing:.14em}nav a{margin-left:12px;font-size:12px}nav a .l,nav a.hide-m{display:none}
+  .name{font-size:13px;letter-spacing:.24em}
+  .burger{display:flex}
+  nav{position:fixed;top:64px;left:0;right:0;height:calc(100vh - 64px);background:#0d0d0d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;opacity:0;visibility:hidden;transition:opacity .25s}
+  nav.open{opacity:1;visibility:visible}
+  nav a{margin:0;font-size:17px;letter-spacing:.18em;text-transform:uppercase;color:var(--text)}
+  nav a.on{color:var(--accent);border:0}
   .rows{gap:6px}.row{flex-wrap:wrap;gap:6px}.row figure{flex:var(--r) 1 calc(var(--r) * 150px)}
   .rows.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.rows.pgrid .row{display:contents}.rows.pgrid figure{aspect-ratio:2/3}.rows.pgrid .row:last-child figure:last-child{grid-column:span 2;aspect-ratio:4/5}
   .rows.stack .row{flex-direction:column}.rows.stack .row figure{flex:none}
@@ -105,7 +113,8 @@ footer{padding:34px 0;color:var(--muted);font-size:12.5px;border-top:1px solid v
 <body>
 <header><div class="wrap">
   <a class="name" href="#work">Subir Thapa</a>
-  <nav><a href="#documentary">Documentary</a><a href="#portrait">Portrait<span class="l"> &amp; Fashion</span></a><a href="#realestate">Real Estate</a><a href="#about" class="hide-m">About</a><a href="#contact" class="hide-m">Contact</a></nav>
+  <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+  <nav><a href="#work">Street &amp; Culture</a><a href="#documentary">Documentary</a><a href="#portrait">Portrait &amp; Fashion</a><a href="#realestate">Real Estate</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
 </div></header>
 
 <main>
@@ -220,6 +229,10 @@ footer{padding:34px 0;color:var(--muted);font-size:12.5px;border-top:1px solid v
 
 <script>
 (function(){
+  var bg=document.querySelector('.burger'),nv=document.querySelector('nav');
+  function tog(o){bg.classList.toggle('open',o);nv.classList.toggle('open',o);bg.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''}
+  bg.addEventListener('click',function(){tog(!nv.classList.contains('open'))});
+  nv.addEventListener('click',function(e){if(e.target.tagName==='A')tog(false)});
   var links=[].slice.call(document.querySelectorAll('nav a'));
   function spy(){var cur='';links.forEach(function(a){var t=document.querySelector(a.getAttribute('href'));if(t&&t.getBoundingClientRect().top<120)cur=a.getAttribute('href')});links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')===cur)})}
   window.addEventListener('scroll',spy,{passive:true});spy();
