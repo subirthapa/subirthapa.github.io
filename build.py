@@ -210,6 +210,7 @@ footer{{padding:34px 0;color:var(--muted);font-size:12.5px;border-top:1px solid 
   <section id="stories"><div class="wrap">
     <div class="head"><h2>Stories</h2><p>First-hand photo stories from Kathmandu. <a href="/stories/">All stories →</a></p></div>
     <div class="scards">
+      <a class="scard" href="/stories/santaneshwor-mahadev-lalitpur-black-and-white/"><img src="images/sm-05.jpg" alt="Road through maize fields in Jharuwarasi, Lalitpur, seen from Santaneshwor Mahadev, in black and white" loading="lazy"><p class="k">Santaneshwor Mahadev · 2026</p><h3>Around Santaneshwor Mahadev: the valley in black and white</h3><p>Clouds on the hills, seen from a Lalitpur hilltop.</p></a>
       <a class="scard" href="/stories/pashupatinath-135mm-winter-morning/"><img src="images/pw-04.jpg" alt="Man and monkey crossing a bridge over the Bagmati at Pashupatinath, Kathmandu, in black and white" loading="lazy"><p class="k">Pashupatinath · 2026</p><h3>One lens, one winter morning at Pashupatinath</h3><p>A photo walk with only a 135mm, in minimal frames.</p></a>
       <a class="scard" href="/stories/kuse-aunsi/"><img src="images/ka-05.jpg" alt="Man praying at Gokarneshwor, Kathmandu, on Kuse Aunsi" loading="lazy"><p class="k">Gokarneshwor · 2023</p><h3>Kuse Aunsi at Gokarneshwor: rain, river and remembering fathers</h3><p>A pre-dawn start on Nepal's Father's Day.</p></a>
     </div>
