@@ -24,3 +24,11 @@ Commit as `st-edp99 <st-edp99@users.noreply.github.com>` (never a personal email
 
 ## Related
 Editing service site: `st-edp99/photo-editing` → https://st-edp99.github.io/photo-editing/ (separate repo, same black style).
+
+## SEO (Subir's standing instruction: Claude owns this, decide and apply without asking)
+- Every page/story: `<title>` ≤ ~60 chars, main keyword first (place/event + what), ending "| Subir Thapa".
+- Meta description 140–160 chars, specific, includes place + Kathmandu/Nepal; og:title/og:description/og:image set.
+- H1 can be more lyrical; keywords go in title, intro, alt text, captions and JSON-LD `about`.
+- Descriptive alt text on every image (who/what + place). Article JSON-LD with contentLocation, datePublished.
+- Target specific, winnable searches (event + place, gear + place, "documentary photographer Kathmandu"), not broad ones.
+- Interlink: story ↔ relevant home section ↔ Stories list; add to sitemap.xml with lastmod.
