@@ -177,7 +177,7 @@ footer{{padding:34px 0;color:var(--muted);font-size:12.5px;border-top:1px solid 
 <header><div class="wrap">
   <a class="name" href="#work">Subir Thapa</a>
   <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
-  <nav><a href="#documentary">Documentary</a><a href="#portrait">Portrait &amp; Fashion</a><a href="#realestate">Real Estate</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <nav><a href="#documentary">Documentary</a><a href="#portrait">Portrait &amp; Fashion</a><a href="#realestate">Real Estate</a><a href="/stories/">Stories</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
 </div></header>
 
 <main>
@@ -193,7 +193,7 @@ footer{{padding:34px 0;color:var(--muted);font-size:12.5px;border-top:1px solid 
   </div></section>
 
   <section id="documentary"><div class="wrap">
-    <div class="head"><h2>Documentary · Kuse Aunsi</h2><p>One day of the ritual, in sequence.</p></div>
+    <div class="head"><h2>Documentary · Kuse Aunsi</h2><p>One day of the ritual, in sequence. <a href="/stories/kuse-aunsi/">Read the story →</a></p></div>
     <p class="intro">Kuse Aunsi is the day sons honour their late fathers. At the riverbank: bathing, thread, offerings and the crowd that gathers around them.</p>
     <div class="series">
 {ka}
@@ -280,7 +280,7 @@ footer{{padding:34px 0;color:var(--muted);font-size:12.5px;border-top:1px solid 
   bg.addEventListener('click',function(){{tog(!nv.classList.contains('open'))}});
   nv.addEventListener('click',function(e){{if(e.target.tagName==='A')tog(false)}});
   var links=[].slice.call(document.querySelectorAll('nav a'));
-  function spy(){{var cur='';links.forEach(function(a){{var t=document.querySelector(a.getAttribute('href'));if(t&&t.getBoundingClientRect().top<120)cur=a.getAttribute('href')}});links.forEach(function(a){{a.classList.toggle('on',a.getAttribute('href')===cur)}})}}
+  function spy(){{var cur='';links.forEach(function(a){{var h=a.getAttribute('href'),t=h.charAt(0)==='#'?document.querySelector(h):null;if(t&&t.getBoundingClientRect().top<120)cur=h}});links.forEach(function(a){{a.classList.toggle('on',a.getAttribute('href')===cur)}})}}
   window.addEventListener('scroll',spy,{{passive:true}});spy();
   var f=document.getElementById('inq');
   if(f){{f.addEventListener('submit',function(e){{

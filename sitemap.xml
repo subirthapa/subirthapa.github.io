@@ -2,4 +2,6 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://subirthapa.github.io/</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>
   <url><loc>https://subirthapa.github.io/plan3d/</loc><lastmod>2026-12-15</lastmod><priority>0.5</priority></url>
+  <url><loc>https://subirthapa.github.io/stories/</loc><lastmod>2026-12-17</lastmod><priority>0.7</priority></url>
+  <url><loc>https://subirthapa.github.io/stories/kuse-aunsi/</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
 </urlset>
