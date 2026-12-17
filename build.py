@@ -100,6 +100,13 @@ nav a:hover,nav a.on{{color:var(--text)}}nav a.on{{border-bottom:1px solid var(-
 .cover p{{margin-top:18px;font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:#ddd6cb}}
 .cover .down{{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:1;color:#ddd6cb;font-size:12px;letter-spacing:.25em;text-decoration:none}}
 section{{padding:70px 0;border-top:1px solid var(--line)}}
+.scards{{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:28px}}
+.scard{{display:block;color:inherit;text-decoration:none}}
+.scard img{{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;margin-bottom:14px}}
+.scard .k{{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#c9a56a;margin:0 0 6px}}
+.scard h3{{font-family:Georgia,serif;font-weight:400;font-size:22px;line-height:1.3;margin:0 0 6px;color:#f4f1ec}}
+.scard p{{margin:0;color:var(--muted);font-size:14px;line-height:1.5}}
+.scard:hover h3{{color:#c9a56a}}
 .head{{display:flex;justify-content:space-between;align-items:baseline;gap:20px;margin-bottom:30px;flex-wrap:wrap}}
 h2{{font-weight:600;font-size:14px;letter-spacing:.28em;text-transform:uppercase;color:#f4f1ec}}
 .head p{{color:var(--muted);font-size:14px;max-width:56ch}}
@@ -177,7 +184,7 @@ footer{{padding:34px 0;color:var(--muted);font-size:12.5px;border-top:1px solid 
 <header><div class="wrap">
   <a class="name" href="#work">Subir Thapa</a>
   <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
-  <nav><a href="#documentary">Documentary</a><a href="#portrait">Portrait &amp; Fashion</a><a href="#realestate">Real Estate</a><a href="/stories/">Stories</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <nav><a href="#documentary">Documentary</a><a href="#stories">Stories</a><a href="#portrait">Portrait &amp; Fashion</a><a href="#realestate">Real Estate</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
 </div></header>
 
 <main>
@@ -197,6 +204,14 @@ footer{{padding:34px 0;color:var(--muted);font-size:12.5px;border-top:1px solid 
     <p class="intro">Kuse Aunsi is the day sons honour their late fathers. At the riverbank: bathing, thread, offerings and the crowd that gathers around them.</p>
     <div class="series">
 {ka}
+    </div>
+  </div></section>
+
+  <section id="stories"><div class="wrap">
+    <div class="head"><h2>Stories</h2><p>First-hand photo stories from Kathmandu. <a href="/stories/">All stories →</a></p></div>
+    <div class="scards">
+      <a class="scard" href="/stories/pashupatinath-135mm-winter-morning/"><img src="images/pw-04.jpg" alt="Man and monkey crossing a bridge over the Bagmati at Pashupatinath, Kathmandu, in black and white" loading="lazy"><p class="k">Pashupatinath · 2026</p><h3>One lens, one winter morning at Pashupatinath</h3><p>A photo walk with only a 135mm, in minimal frames.</p></a>
+      <a class="scard" href="/stories/kuse-aunsi/"><img src="images/ka-05.jpg" alt="Man praying at Gokarneshwor, Kathmandu, on Kuse Aunsi" loading="lazy"><p class="k">Gokarneshwor · 2023</p><h3>Kuse Aunsi at Gokarneshwor: rain, river and remembering fathers</h3><p>A pre-dawn start on Nepal's Father's Day.</p></a>
     </div>
   </div></section>
 
