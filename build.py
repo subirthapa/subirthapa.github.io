@@ -52,6 +52,7 @@ html = f'''<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="obeQsugCdn7KfUKB9S2g4Y86vikbRXl9ewpsi3p-HZA">
 <title>Subir Thapa — Documentary &amp; Portrait Photographer in Kathmandu, Nepal</title>
 <meta name="description" content="Subir Thapa is a self-taught photographer based in Kathmandu, Nepal: documentary, street and cultural photography, plus portrait, fashion, hotel and real estate work. Available for assignments in Nepal and abroad.">
 <meta property="og:title" content="Subir Thapa — Photographer, Kathmandu">
