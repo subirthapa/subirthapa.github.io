@@ -114,7 +114,7 @@ h2{{font-weight:600;font-size:14px;letter-spacing:.28em;text-transform:uppercase
 /* justified rows */
 .rows{{display:flex;flex-direction:column;gap:12px}}
 .row{{display:flex;gap:12px}}
-.row figure{{flex:var(--r) 1 0;min-width:0;cursor:zoom-in;overflow:hidden;background:#151515}}
+.row figure{{flex:var(--r) 1 0;min-width:0;aspect-ratio:var(--r);cursor:zoom-in;overflow:hidden;background:#151515}}
 .row figure img{{width:100%;height:100%;object-fit:cover;transition:transform .6s}}
 .row figure:hover img,.grid figure:hover img{{transform:scale(1.015)}}
 /* series */
@@ -172,7 +172,7 @@ footer{{padding:34px 0;color:var(--muted);font-size:12.5px;border-top:1px solid 
   nav a.on{{color:var(--accent);border:0}}
   .rows{{gap:6px}}.row{{flex-wrap:wrap;gap:6px}}.row figure{{flex:var(--r) 1 calc(var(--r) * 150px)}}
   .rows.pgrid{{display:grid;grid-template-columns:1fr 1fr;gap:6px}}.rows.pgrid .row{{display:contents}}.rows.pgrid figure{{aspect-ratio:2/3}}.rows.pgrid .row:last-child figure:last-child{{grid-column:span 2;aspect-ratio:4/5}}
-  .rows.stack .row{{flex-direction:column}}.rows.stack .row figure{{flex:none}}
+  .rows.stack .row{{flex-direction:column;flex-wrap:nowrap}}.rows.stack .row figure{{flex:none;height:auto}}.rows.stack .row figure img{{height:auto;aspect-ratio:var(--r)}}
   .series{{grid-template-columns:1fr;gap:10px}}.series figure.tall{{grid-row:auto}}.series figure:last-child{{grid-column:auto}}
   .about,.cgrid{{grid-template-columns:1fr;gap:30px}}
   .grid{{columns:2 150px;column-gap:8px}}.grid figure{{margin-bottom:8px}}
@@ -324,6 +324,7 @@ footer{{padding:34px 0;color:var(--muted);font-size:12.5px;border-top:1px solid 
   document.querySelectorAll('img').forEach(function(x){{x.draggable=false}});
 }})();
 </script>
+<script>(function(){{var h=location.hash;if(!h||h.length<2)return;var t=document.getElementById(h.slice(1));if(!t)return;var moved=false;['touchstart','wheel','keydown'].forEach(function(e){{addEventListener(e,function(){{moved=true}},{{once:true,passive:true}})}});function go(){{if(!moved)t.scrollIntoView({{block:'start'}})}};addEventListener('load',go);[300,1000,2500].forEach(function(ms){{setTimeout(go,ms)}})}})();</script>
 </body>
 </html>
 '''
