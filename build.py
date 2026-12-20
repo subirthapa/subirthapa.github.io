@@ -324,7 +324,7 @@ footer{{padding:34px 0;color:var(--muted);font-size:12.5px;border-top:1px solid 
   document.querySelectorAll('img').forEach(function(x){{x.draggable=false}});
 }})();
 </script>
-<script>(function(){{var h=location.hash;if(!h||h.length<2)return;var t=document.getElementById(h.slice(1));if(!t)return;var moved=false;['touchstart','wheel','keydown'].forEach(function(e){{addEventListener(e,function(){{moved=true}},{{once:true,passive:true}})}});function go(){{if(!moved)t.scrollIntoView({{block:'start'}})}};addEventListener('load',go);[300,1000,2500].forEach(function(ms){{setTimeout(go,ms)}})}})();</script>
+<script>(function(){{var h=location.hash;if(!h||h.length<2)return;var t=document.getElementById(h.slice(1));if(!t)return;var moved=false;['touchstart','wheel','keydown'].forEach(function(e){{addEventListener(e,function(){{moved=true}},{{once:true,passive:true}})}});var de=document.documentElement;de.style.scrollBehavior='auto';function go(){{if(!moved)t.scrollIntoView({{block:'start',behavior:'instant'}})}};go();addEventListener('DOMContentLoaded',go);addEventListener('load',function(){{go();setTimeout(function(){{go();de.style.scrollBehavior=''}},600)}});[300,1000,2500,4000].forEach(function(ms){{setTimeout(go,ms)}})}})();</script>
 </body>
 </html>
 '''
