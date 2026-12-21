@@ -45,7 +45,8 @@ KA_CAPS = ['Readying the small vessel for Tarpan, the offering to the ancestors.
 
 ka = '\n'.join('        ' + fig(f'ka-{n:02d}', c, ' class="tall"' if n == 1 else '') for n, c in enumerate(KA_CAPS, 1))
 PORTRAIT = [['pf-01', 'pf-19', 'pf-02', 'pf-18'], ['pf-07', 'pf-04', 'pf-17', 'pf-06', 'pf-05'],
-            ['pf-15', 'pf-16', 'pf-03', 'pf-08', 'pf-09'], ['pf-10', 'pf-11', 'pf-12', 'pf-13', 'pf-14']]
+            ['pf-15', 'pf-20', 'pf-16', 'pf-03'], ['pf-08', 'pf-09', 'pf-10', 'pf-11'],
+            ['pf-12', 'pf-13', 'pf-14', 'pf-21']]
 
 html = f'''<!DOCTYPE html>
 <html lang="en">
