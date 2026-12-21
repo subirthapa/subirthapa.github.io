@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Plan to 3D — trace a house plan and download a 3D model</title>
-<meta name="description" content="Free and simple: upload a house plan (naksha) photo, trace the walls, add doors and windows, choose floors, and download a 3D model (GLB or OBJ). Works in your browser.">
+<title>Plan to 3D — house plan photo to 3D model | Subir Thapa</title>
+<meta name="description" content="Free naksha to 3D tool for Nepal: upload a house plan photo, get an automatic 3D mockup, fix walls, doors and windows, then download GLB or OBJ. Runs in your browser.">
 <style>
 :root{--bg:#0b0b0b;--panel:#141414;--line:#2a2a2a;--text:#eeeae3;--muted:#a9a399;--accent:#c9a56a;--wall:#4fc3f7;--door:#ffb74d;--win:#81c784}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -33,6 +33,8 @@ input[type=number],select{width:80px;background:#0e0e0e;color:var(--text);border
 #c3d{display:none}
 #hint{position:absolute;left:12px;bottom:12px;right:12px;background:rgba(0,0,0,.75);border:1px solid var(--line);padding:8px 12px;font-size:13px;pointer-events:none}
 #status{color:var(--muted);font-size:12px;margin-top:8px}
+#note3d{position:absolute;left:12px;top:12px;max-width:min(520px,calc(100% - 24px));background:rgba(0,0,0,.78);border:1px solid var(--line);padding:8px 12px;font-size:13px;pointer-events:none;display:none}
+#note3d b{color:var(--accent)}
 .dot{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:middle}
 .small{font-size:12px;color:var(--muted)}
 a{color:var(--accent)}
@@ -49,8 +51,12 @@ a{color:var(--accent)}
 <aside>
   <div class="step">
     <h3>1 · Plan photo</h3>
-    <p>Upload a straight photo or scan of your plan (naksha). Or skip and draw on the grid.</p>
+    <p>Upload a straight photo or scan of your plan (naksha). Walls, doors and windows are found automatically and a 3D mockup opens. Or skip and draw on the grid.</p>
     <input type="file" id="file" accept="image/*" class="small">
+    <div class="row"><label><input type="checkbox" id="auto" checked> Auto-detect on upload</label></div>
+    <div class="row"><label>Longest side (ft)</label><input type="number" id="knownLen" placeholder="e.g. 30" min="1" step="0.5"><button class="btn" id="applyLen">Apply size</button></div>
+    <p class="small">Optional: the real outer length of the longest side. Without it, size is guessed from the wall thickness.</p>
+    <div class="row"><button class="btn" id="retrace">Detect again</button></div>
   </div>
   <div class="step">
     <h3>2 · Set the scale</h3>
@@ -97,6 +103,7 @@ a{color:var(--accent)}
 <div id="stage">
   <canvas id="c2d"></canvas>
   <canvas id="c3d"></canvas>
+  <div id="note3d"></div>
   <div id="hint">Upload a plan photo, or start drawing walls on the grid.</div>
 </div>
 </main>
@@ -106,6 +113,7 @@ import * as THREE from 'three';
 import { OrbitControls } from './lib/jsm/controls/OrbitControls.js';
 import { GLTFExporter } from './lib/jsm/exporters/GLTFExporter.js';
 import { OBJExporter } from './lib/jsm/exporters/OBJExporter.js';
+import { detectPlan } from './autotrace.js';
 
 const FT = 0.3048;
 const $ = id => document.getElementById(id);
@@ -172,7 +180,7 @@ function draw() {
   });
   S.openings.forEach(o => {
     const w = S.walls[o.wall]; if (!w) return;
-    const len = Math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1]), width = (o.type === 'door' ? num('dw') : num('ww')) / S.ftPerUnit;
+    const len = Math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1]), width = o.w != null ? o.w : (o.type === 'door' ? num('dw') : num('ww')) / S.ftPerUnit;
     const t0 = Math.max(0, o.t - width / 2 / len), t1 = Math.min(1, o.t + width / 2 / len);
     const p0 = toScreen(lerp(w.a, w.b, t0)), p1 = toScreen(lerp(w.a, w.b, t1));
     ctx.strokeStyle = o.type === 'door' ? '#ffb74d' : '#81c784'; ctx.lineWidth = thick + 2; ctx.lineCap = 'butt';
@@ -317,11 +325,73 @@ function loadImage(src, fresh) {
   const im = new Image();
   im.onload = () => {
     S.img = im; S.imgSrc = src;
-    if (fresh) { S.ftPerUnit = 0.05; $('scaleinfo').textContent = 'Set the scale before drawing.'; setTool('scale'); }
+    S.autoNote = '';
+    if (fresh) {
+      S.ftPerUnit = 0.05; S.walls = []; S.openings = [];
+      if ($('auto').checked) { fitView(); setHint('Reading your plan…'); status('Reading your plan…'); setTimeout(() => runAuto(true), 40); return; }
+      $('scaleinfo').textContent = 'Set the scale before drawing.'; setTool('scale');
+    }
     fitView(); autosave();
   };
   im.src = src;
 }
+
+// ---------- auto-detect ----------
+function toGray(img, maxSide) {
+  const f = Math.min(1, maxSide / Math.max(img.width, img.height)), W = Math.round(img.width * f), H = Math.round(img.height * f);
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const x = cv.getContext('2d', { willReadFrequently: true }); x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); x.drawImage(img, 0, 0, W, H);
+  const d = x.getImageData(0, 0, W, H).data, g = new Uint8Array(W * H);
+  for (let i = 0, j = 0; i < g.length; i++, j += 4) g[i] = d[j] * 0.299 + d[j + 1] * 0.587 + d[j + 2] * 0.114;
+  return { g, W, H, f };
+}
+function runAuto(showModel) {
+  if (!S.img) return;
+  let r;
+  try { const { g, W, H } = toGray(S.img, 1100); r = detectPlan(g, W, H); r.W = W; r.H = H; } catch (e) { r = { ok: false, reason: String(e) }; }
+  if (!r.ok) {
+    status('Could not find the walls automatically (' + r.reason + ') Trace them by hand: set the scale, then draw walls.');
+    $('scaleinfo').textContent = 'Set the scale before drawing.'; setTool('scale'); return;
+  }
+  const ow = S.img.width, oh = S.img.height, f = ow / r.W;
+  if (r.angle) { // straighten the picture itself so the traced walls sit on it
+    const cv = document.createElement('canvas'); cv.width = ow; cv.height = oh;
+    const x = cv.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, ow, oh);
+    x.translate(ow / 2, oh / 2); x.rotate(-r.angle * Math.PI / 180); x.drawImage(S.img, -ow / 2, -oh / 2);
+    S.img = cv; try { S.imgSrc = cv.toDataURL('image/jpeg', 0.85); } catch { S.imgSrc = null; }
+  }
+  snapshot();
+  S.walls = r.walls.map(w => ({ a: [w.a[0] * f, w.a[1] * f], b: [w.b[0] * f, w.b[1] * f] }));
+  S.openings = r.openings.map(o => ({ wall: o.wall, t: o.t, type: o.type, w: o.w * f }));
+  S.ftPerUnit = r.guessFtPerPx / f;
+  const known = num('knownLen');
+  if (known > 0) applyKnownLength(known);
+  const c = r.counts;
+  S.autoNote = `<b>Auto mockup</b>: ${c.walls} walls, ${c.doors} doors, ${c.windows} windows. ` + (known > 0 ? `Sized to ${known} ft.` : 'Size is a guess: enter the longest side and press Apply size.') + ' Fix anything in Plan (2D).';
+  $('scaleinfo').textContent = known > 0 ? 'Scale from longest side: ' + known + ' ft' : 'Scale guessed from wall thickness. Use Set scale for exact sizes.';
+  status(`Found ${c.walls} walls, ${c.doors} doors, ${c.windows} windows.`);
+  fitView(); setTool('wall'); autosave();
+  if (showModel) $('v3').click();
+}
+function applyKnownLength(ft) {
+  if (!S.walls.length) return false;
+  const xs = S.walls.flatMap(w => [w.a[0], w.b[0]]), ys = S.walls.flatMap(w => [w.a[1], w.b[1]]);
+  const ext = Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys));
+  const centre = ft - num('wt') / 12;   // typed size is outside-to-outside; walls are traced on their centre lines
+  if (ext <= 0 || centre <= 0) return false;
+  S.ftPerUnit = centre / ext; return true;
+}
+$('applyLen').onclick = () => {
+  const v = num('knownLen');
+  if (!(v > 0)) { status('Type the real length of the longest side first.'); return; }
+  if (!S.walls.length) { status('Upload a plan or draw walls first.'); return; }
+  snapshot(); applyKnownLength(v);
+  if (S.autoNote) S.autoNote = S.autoNote.replace(/Size is a guess[^.]*\./, `Sized to ${v} ft.`);
+  status('Size set: longest side = ' + v + ' ft.'); draw(); autosave();
+  if ($('c3d').style.display === 'block') { show3D(); note3d(); }
+};
+$('retrace').onclick = () => { if (!S.img) { status('Upload a plan photo first.'); return; } runAuto(true); };
+function note3d() { const n = $('note3d'); n.innerHTML = S.autoNote || ''; n.style.display = S.autoNote && $('c3d').style.display === 'block' ? 'block' : 'none'; }
 
 // ---------- 3D ----------
 let R = null, scene, cam, controls, model;
@@ -370,7 +440,7 @@ function buildModel() {
       // openings on this wall, along the wall (metres from a)
       const ops = S.openings.filter(o => o.wall === wi).map(o => {
         const isDoor = o.type === 'door' && f === 0;          // upper floors: doors become windows
-        const d = isDoor ? { w: D.w, h: D.h, s: 0 } : { w: W.w, h: W.h, s: W.s };
+        const d0 = isDoor ? { w: D.w, h: D.h, s: 0 } : { w: W.w, h: W.h, s: W.s }, d = o.w != null ? { ...d0, w: o.w * u } : d0;
         const c = o.t * L; return { x0: Math.max(0, c - d.w / 2), x1: Math.min(L, c + d.w / 2), ...d, door: isDoor };
       }).sort((p, q) => p.x0 - q.x0);
       const ext = T / 2 - 0.004; // extend walls into the corner (slightly short, to avoid flicker)
@@ -416,8 +486,8 @@ function show3D() {
   cam.position.set(c.x + s * .8, c.y + s * .6, c.z + s * .9); controls.target.copy(c); controls.update();
   return true;
 }
-$('v2').onclick = () => { $('c2d').style.display = 'block'; $('c3d').style.display = 'none'; $('v2').classList.add('on'); $('v3').classList.remove('on'); hint.style.display = 'block'; resize(); };
-$('v3').onclick = () => { if (!show3D()) return; $('c2d').style.display = 'none'; $('c3d').style.display = 'block'; $('v3').classList.add('on'); $('v2').classList.remove('on'); hint.style.display = 'none'; resize(); };
+$('v2').onclick = () => { $('c2d').style.display = 'block'; $('c3d').style.display = 'none'; $('v2').classList.add('on'); $('v3').classList.remove('on'); hint.style.display = 'block'; note3d(); resize(); };
+$('v3').onclick = () => { if (!show3D()) return; $('c2d').style.display = 'none'; $('c3d').style.display = 'block'; $('v3').classList.add('on'); $('v2').classList.remove('on'); hint.style.display = 'none'; note3d(); resize(); };
 ['floors', 'fh', 'wt', 'dw', 'dh', 'ww', 'wh', 'ws', 'slabs', 'parapet'].forEach(id => $(id).addEventListener('change', () => { if ($('c3d').style.display === 'block') show3D(); autosave(); }));
 
 // ---------- export ----------
@@ -435,7 +505,7 @@ window.exportOBJ = () => new OBJExporter().parse(exportModel()).length;
 // ---------- save / load ----------
 function project() { return { v: 1, walls: S.walls, openings: S.openings, ftPerUnit: S.ftPerUnit, img: S.imgSrc, settings: Object.fromEntries(['floors', 'fh', 'wt', 'dw', 'dh', 'ww', 'wh', 'ws'].map(k => [k, $(k).value])) }; }
 function applyProject(p) {
-  S.walls = p.walls || []; S.openings = p.openings || []; S.ftPerUnit = p.ftPerUnit || 1;
+  S.walls = p.walls || []; S.openings = p.openings || []; S.ftPerUnit = p.ftPerUnit || 1; S.autoNote = '';
   Object.entries(p.settings || {}).forEach(([k, v]) => { if ($(k)) $(k).value = v; });
   if (p.img) loadImage(p.img, false); else { S.img = null; fitView(); }
   $('scaleinfo').textContent = p.img ? 'Scale loaded from project.' : 'Grid: 1 square = 1 ft'; draw();
