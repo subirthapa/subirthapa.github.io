@@ -32,3 +32,8 @@ Editing service site: `st-edp99/photo-editing` → https://st-edp99.github.io/ph
 - Descriptive alt text on every image (who/what + place). Article JSON-LD with contentLocation, datePublished.
 - Target specific, winnable searches (event + place, gear + place, "documentary photographer Kathmandu"), not broad ones.
 - Interlink: story ↔ relevant home section ↔ Stories list; add to sitemap.xml with lastmod.
+
+## Private viewing pages (unlisted)
+- `v/<random slug>/` folders are unlisted work-sample pages (noindex, no-referrer). Create new ones with `python3 tools/new_private_page.py "Title"`.
+- Never link to them from any page, nav, homepage, stories or build.py; never add them to sitemap.xml or robots.txt; never write their slugs anywhere else in the repo.
+- Delete one with `git rm -r v/<slug>`, commit and push.
